@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Complete Frontend Testing Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0b1410; --panel: #11201a; --panel2: #172a22; --panel3: #20382d;
+  --acc: #4ade80; --acc2: #2dd4bf; --acc3: #60a5fa; --acc4: #fbbf24; --acc5: #f87171; --acc6: #c084fc;
+  --txt: #e9f3ee; --txt2: #8ba298; --txt3: #c8d8d0; --border: #20362b;
+  --code: #060d0a;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Sora', sans-serif; background: var(--bg); color: var(--txt); line-height: 1.7; }
+#shell { display: flex; min-height: 100vh; }
+#sidebar { width: 282px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border); position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 0; }
+.brand { padding: 0 22px 18px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.brand .kicker { font-size: 11px; letter-spacing: 3px; color: var(--acc); text-transform: uppercase; font-weight: 700; }
+.brand h1 { font-size: 18px; font-weight: 800; margin-top: 4px; line-height: 1.3; }
+.brand .sub { font-size: 12px; color: var(--txt2); margin-top: 6px; }
+.nav-group { padding: 8px 0; }
+.nav-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--txt2); padding: 6px 22px; }
+.nav-link { display: block; padding: 8px 22px; color: var(--txt2); text-decoration: none; font-size: 13px; border-left: 3px solid transparent; transition: all .15s; }
+.nav-link:hover { background: rgba(74,222,128,.06); color: var(--txt3); }
+.nav-link.active { background: rgba(74,222,128,.1); color: var(--acc); border-left-color: var(--acc); font-weight: 600; }
+.nav-link .n { display: inline-block; width: 26px; color: var(--acc2); font-family: 'Fira Code', monospace; font-size: 12px; }
+#main { flex: 1; max-width: 900px; margin: 0 auto; padding: 0 0 120px; }
+.topbar { position: sticky; top: 0; background: rgba(11,20,16,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 14px 40px; z-index: 50; display: flex; align-items: center; gap: 16px; }
+.topbar .prog-wrap { flex: 1; height: 6px; background: var(--panel2); border-radius: 3px; overflow: hidden; }
+.topbar .prog-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--acc), var(--acc2)); transition: width .3s; }
+.topbar .prog-txt { font-size: 12px; color: var(--txt2); font-family: 'Fira Code', monospace; white-space: nowrap; }
+section { padding: 48px 40px 0; scroll-margin-top: 70px; }
+.tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--acc); font-weight: 700; }
+section h2 { font-size: 30px; font-weight: 800; margin: 8px 0 6px; line-height: 1.2; }
+section h2 .emoji { margin-right: 8px; }
+.intro { font-size: 16px; color: var(--txt2); border-left: 3px solid var(--acc); padding-left: 16px; margin: 18px 0 28px; }
+h3 { font-size: 21px; font-weight: 700; margin: 38px 0 12px; color: #fff; }
+h3::before { content: "\203A  "; color: var(--acc2); }
+h4 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; color: var(--acc); }
+p { color: var(--txt3); margin-bottom: 14px; font-size: 15px; }
+p strong, li strong { color: #fff; font-weight: 600; }
+ul, ol { margin: 0 0 16px 22px; }
+li { color: var(--txt3); margin-bottom: 7px; font-size: 15px; }
+code { font-family: 'Fira Code', monospace; background: var(--panel3); color: var(--acc); padding: 2px 7px; border-radius: 5px; font-size: 13px; }
+.analogy { background: linear-gradient(135deg, rgba(45,212,191,.07), rgba(74,222,128,.05)); border: 1px solid rgba(45,212,191,.22); border-radius: 12px; padding: 18px 22px; margin: 18px 0; }
+.analogy .label { font-size: 12px; font-weight: 700; color: var(--acc2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.analogy p { margin-bottom: 0; }
+.code { background: var(--code); border: 1px solid var(--border); border-radius: 12px; margin: 16px 0 24px; overflow: hidden; }
+.code .head { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--panel2); border-bottom: 1px solid var(--border); }
+.code .lang { font-size: 11px; letter-spacing: 1px; color: var(--acc); font-family: 'Fira Code', monospace; }
+.code .copy { font-size: 11px; color: var(--txt2); background: none; border: 1px solid var(--border); border-radius: 5px; padding: 3px 10px; cursor: pointer; font-family: 'Fira Code', monospace; transition: all .15s; }
+.code .copy:hover { background: var(--panel3); color: var(--txt); }
+.code pre { padding: 18px 20px; overflow-x: auto; margin: 0; }
+.code code { background: none; color: var(--txt); padding: 0; font-size: 13px; line-height: 1.75; display: block; }
+.cmt { color: #4f6b5e; font-style: italic; }
+.kw{color:#c792ea}.fn{color:#82aaff}.str{color:#c3e88d}.num{color:#f78c6c}.op{color:#89ddff}.pr{color:#80cbc4}.tg{color:#f07178}.var{color:#e9f3ee}.obj{color:#ffcb6b}
+.hl { color: var(--acc); font-weight: 600; }
+.pass { color: var(--acc); } .fail { color: var(--acc5); }
+.note { border-radius: 12px; padding: 14px 18px; margin: 16px 0; border-left: 4px solid; display: flex; gap: 12px; align-items: flex-start; }
+.note .ico { font-size: 18px; flex-shrink: 0; }
+.note .body { font-size: 14px; }
+.note.info { background: rgba(96,165,250,.07); border-color: var(--acc3); }
+.note.warn { background: rgba(251,191,36,.08); border-color: var(--acc4); }
+.note.ok { background: rgba(74,222,128,.08); border-color: var(--acc); }
+.note.pro { background: rgba(192,132,252,.08); border-color: var(--acc6); }
+.note.bad { background: rgba(248,113,113,.08); border-color: var(--acc5); }
+table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+th { text-align: left; padding: 10px 14px; background: var(--panel2); border: 1px solid var(--border); color: var(--acc); font-weight: 600; }
+td { padding: 9px 14px; border: 1px solid var(--border); color: var(--txt3); vertical-align: top; }
+tr:hover td { background: rgba(255,255,255,.02); }
+.y { color: var(--acc); font-weight: 600; } .nn { color: var(--acc5); } .mid { color: var(--acc4); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; margin: 16px 0 24px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.card h5 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.card ul { margin: 0 0 0 18px; } .card li { font-size: 13px; margin-bottom: 5px; }
+.ex { background: var(--panel); border: 1px solid var(--acc6); border-radius: 14px; padding: 22px; margin: 28px 0; }
+.ex .eh { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.ex .enum { background: var(--acc6); color: #0b1410; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; font-family: 'Fira Code', monospace; }
+.ex .etitle { font-size: 17px; font-weight: 700; color: #fff; }
+.ex .edesc { font-size: 14px; color: var(--txt2); margin-bottom: 14px; }
+.ex ul { list-style: none; margin: 0; padding: 0; }
+.ex li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.ex li:last-child { border-bottom: none; }
+.chk { width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid var(--border); cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; transition: all .15s; margin-top: 1px; }
+.chk.done { background: var(--acc); border-color: var(--acc); color: #0b1410; }
+.ex li.done span:last-child { text-decoration: line-through; color: var(--txt2); }
+.divider { height: 1px; background: var(--border); margin: 40px 0; }
+.up { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--acc); text-decoration: none; }
+.pyramid { font-family: 'Fira Code', monospace; font-size: 13px; line-height: 1.5; color: var(--txt3); margin: 16px 0 24px; }
+@media (max-width: 860px) { #sidebar { display: none; } section { padding: 32px 18px 0; } .topbar { padding: 12px 18px; } section h2 { font-size: 24px; } }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--panel3); border-radius: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+</style>
+</head>
+<body>
+<div id="shell">
+<aside id="sidebar">
+<div class="brand">
+<div class="kicker">Frontend &middot; TESTING</div>
+<h1>The Complete Frontend Testing Course</h1>
+<div class="sub">From your first assertion to full E2E &mdash; unit, integration, mocking, and more, fully explained.</div>
+</div>
+<nav>
+<div class="nav-group"><div class="nav-label">Foundations</div>
+<a class="nav-link" href="#s0"><span class="n">00</span>Why we test</a>
+<a class="nav-link" href="#s1"><span class="n">01</span>Types &amp; the pyramid</a>
+<a class="nav-link" href="#s2"><span class="n">02</span>Anatomy of a test</a></div>
+<div class="nav-group"><div class="nav-label">Unit &amp; components</div>
+<a class="nav-link" href="#s3"><span class="n">03</span>Unit testing</a>
+<a class="nav-link" href="#s4"><span class="n">04</span>Testing components (RTL)</a>
+<a class="nav-link" href="#s5"><span class="n">05</span>Queries &amp; interactions</a></div>
+<div class="nav-group"><div class="nav-label">Mocking</div>
+<a class="nav-link" href="#s6"><span class="n">06</span>Mocks, stubs &amp; spies</a>
+<a class="nav-link" href="#s7"><span class="n">07</span>Mocking the network (MSW)</a>
+<a class="nav-link" href="#s8"><span class="n">08</span>Async &amp; hooks</a></div>
+<div class="nav-group"><div class="nav-label">Higher levels</div>
+<a class="nav-link" href="#s9"><span class="n">09</span>Integration testing</a>
+<a class="nav-link" href="#s10"><span class="n">10</span>E2E testing</a></div>
+<div class="nav-group"><div class="nav-label">Practice</div>
+<a class="nav-link" href="#s11"><span class="n">11</span>Coverage &amp; what to test</a>
+<a class="nav-link" href="#s12"><span class="n">12</span>TDD</a>
+<a class="nav-link" href="#s13"><span class="n">13</span>Best practices &amp; CI</a>
+<a class="nav-link" href="#s14"><span class="n">14</span>Master checklist</a></div>
+</nav>
+</aside>
+<main id="main">
+<div class="topbar">
+<span class="prog-txt" id="ptxt">Section 1 / 15</span>
+<div class="prog-wrap"><div class="prog-bar" id="pbar"></div></div>
+<span class="prog-txt" id="ptasks">0 tasks</span>
+</div>
+<section id="s0">
+<div class="tag">Foundations &middot; 00</div>
+<h2><span class="emoji">&#129514;</span>Why we test</h2>
+<p class="intro">A test is just code that checks your other code does what you expect &mdash; automatically. The goal isn't 100% perfection; it's <strong>confidence</strong>: the ability to change code and ship without fear that you silently broke something.</p>
+<h3>What testing actually buys you</h3>
+<ul>
+<li><strong>Confidence to change code.</strong> Refactor freely &mdash; if tests pass, behavior is intact. Without tests, every change is a gamble.</li>
+<li><strong>Catching bugs early.</strong> A bug caught by a test on your laptop costs minutes. The same bug in production costs hours, plus angry users.</li>
+<li><strong>Living documentation.</strong> A good test describes how code is meant to be used &mdash; more reliable than comments, because it can't go stale without failing.</li>
+<li><strong>Faster long-term.</strong> Manually clicking through the app to verify a change is slow and you'll skip it. Tests run in seconds and never get lazy.</li>
+</ul>
+<div class="analogy"><div class="label">The safety net</div><p>Tests are a safety net under a trapeze artist. The net doesn't make the performer better &mdash; but it lets them attempt bold moves <em>without fear</em>, because a fall won't be catastrophic. Tests let you make bold changes to your code without fear of crashing production.</p></div>
+<h3>The mindset shift that matters most</h3>
+<div class="note pro"><span class="ico">&#129504;</span><div class="body"><strong>Test behavior, not implementation.</strong> A good test checks <em>what the code does from the outside</em> ("clicking submit shows a success message"), not <em>how it does it internally</em> ("the handleSubmit function calls setState"). Implementation-focused tests break every time you refactor &mdash; even when nothing actually broke for the user. This single principle, repeated throughout this course, separates useful tests from painful ones.</div></div>
+<h3>What a passing/failing run looks like</h3>
+<div class="code"><div class="head"><span class="lang">Test runner output</span></div><pre><code> <span class="pass">PASS</span>  src/utils/format.test.js
+   <span class="pass">&#10003;</span> formats a price with currency (3 ms)
+   <span class="pass">&#10003;</span> handles zero correctly (1 ms)
+
+ <span class="fail">FAIL</span>  src/components/Cart.test.jsx
+   <span class="fail">&#10007;</span> shows the total
+
+   <span class="cmt">Expected: "$30.00"</span>
+   <span class="cmt">Received: "$3000"   &larr; a real bug, caught before users saw it</span></code></pre></div>
+<div class="ex"><div class="eh"><span class="enum">EX 00</span><span class="etitle">Build the intuition</span></div><ul>
+<li><span class="chk"></span><span>Recall a bug you shipped &mdash; would a test have caught it? What would it check?</span></li>
+<li><span class="chk"></span><span>Write (in plain English) one "behavior" test for a login form.</span></li>
+<li><span class="chk"></span><span>Explain "test behavior not implementation" in your own words.</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+
+<section id="s1">
+<div class="tag">Foundations &middot; 01</div>
+<h2><span class="emoji">&#128376;</span>Types of tests &amp; the pyramid</h2>
+<p class="intro">Not all tests are equal. They differ in <em>how much</em> they test at once, and that drives a trade-off between speed and realism. The pyramid (and its modern cousin, the trophy) tells you how to balance them.</p>
+<h3>The main types</h3>
+<table>
+<tr><th>Type</th><th>Tests&hellip;</th><th>Speed</th><th>Realism</th></tr>
+<tr><td><strong>Unit</strong></td><td>One function/module in isolation</td><td class="y">Very fast</td><td class="nn">Low</td></tr>
+<tr><td><strong>Integration</strong></td><td>Several units working together</td><td class="mid">Medium</td><td class="mid">Medium</td></tr>
+<tr><td><strong>End-to-end (E2E)</strong></td><td>The whole app in a real browser, as a user</td><td class="nn">Slow</td><td class="y">High</td></tr>
+</table>
+<p>Other useful kinds you'll meet: <strong>component tests</strong> (a single UI component, sits between unit and integration), <strong>snapshot tests</strong> (catch unexpected output changes), <strong>visual regression</strong> (catch unintended visual changes via screenshots), and <strong>accessibility tests</strong> (catch a11y violations automatically).</p>
+<h3>The Testing Pyramid</h3>
+<div class="pyramid"><pre>            <span class="fail">&#9650;</span>
+           <span class="fail">/ E2E \</span>        few &mdash; slow, expensive, very realistic
+          <span class="fail">/-------\</span>
+        <span class="mid">/ Integration \</span>    some &mdash; medium speed, good confidence
+       <span class="mid">/---------------\</span>
+     <span class="pass">/      Unit         \</span>  many &mdash; fast, cheap, run constantly
+    <span class="pass">/---------------------\</span></pre></div>
+<p>The idea: write <strong>many fast unit tests, fewer integration tests, and only a handful of slow E2E tests</strong>. Lots of E2E tests would be slow and flaky; lots of unit tests are fast and stable. Push test volume toward the cheap, fast bottom.</p>
+<h3>The modern "Testing Trophy"</h3>
+<div class="note info"><span class="ico">&#127942;</span><div class="body">Kent C. Dodds (creator of React Testing Library) popularized the <strong>Testing Trophy</strong>, which shifts weight toward <em>integration</em> tests. The reasoning: integration tests hit the sweet spot &mdash; realistic enough to give real confidence, fast enough to run often. The famous line is <strong>"write tests that resemble how your software is used."</strong> For frontend specifically, prioritize integration/component tests over both extremes.</div></div>
+<h3>How to think about the balance</h3>
+<ul>
+<li><strong>Pure logic</strong> (calculations, formatting, utils) &rarr; unit tests. Cheap and perfect for this.</li>
+<li><strong>Component behavior</strong> (forms, lists, interactions) &rarr; integration/component tests. Where most frontend value lives.</li>
+<li><strong>Critical user journeys</strong> (sign up &rarr; checkout &rarr; confirmation) &rarr; a few E2E tests. Reserve for the flows that <em>must never</em> break.</li>
+</ul>
+<div class="ex"><div class="eh"><span class="enum">EX 01</span><span class="etitle">Classify the tests</span></div><ul>
+<li><span class="chk"></span><span>For an e-commerce app, list one thing you'd unit-test, one integration-test, one E2E-test.</span></li>
+<li><span class="chk"></span><span>Explain why having 500 E2E tests would be a bad idea.</span></li>
+<li><span class="chk"></span><span>Say what "tests that resemble how software is used" means for a form.</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+
+<section id="s2">
+<div class="tag">Foundations &middot; 02</div>
+<h2><span class="emoji">&#129460;</span>Anatomy of a test</h2>
+<p class="intro">Every test, in every framework, follows the same skeleton. Learn it once and you can read tests in Jest, Vitest, Mocha, Playwright &mdash; they all share this vocabulary.</p>
+<h3>The building blocks</h3>
+<div class="code"><div class="head"><span class="lang">JavaScript &mdash; a complete test</span><button class="copy">copy</button></div><pre><code><span class="cmt">// describe() groups related tests together</span>
+<span class="fn">describe</span>(<span class="str">'add function'</span>, () <span class="op">=&gt;</span> {
+
+  <span class="cmt">// test() (or it()) is a single test case</span>
+  <span class="fn">test</span>(<span class="str">'adds two numbers'</span>, () <span class="op">=&gt;</span> {
+
+    <span class="cmt">// expect(value) + a matcher = an assertion</span>
+    <span class="fn">expect</span>(<span class="fn">add</span>(<span class="num">2</span>, <span class="num">3</span>)).<span class="fn">toBe</span>(<span class="num">5</span>)
+
+  })
+
+  <span class="fn">it</span>(<span class="str">'handles negatives'</span>, () <span class="op">=&gt;</span> {   <span class="cmt">// 'it' is an alias for 'test'</span>
+    <span class="fn">expect</span>(<span class="fn">add</span>(<span class="op">-</span><span class="num">1</span>, <span class="op">-</span><span class="num">1</span>)).<span class="fn">toBe</span>(<span class="op">-</span><span class="num">2</span>)
+  })
+
+})</code></pre></div>
+<ul>
+<li><code>describe(name, fn)</code> &mdash; a container that groups related tests. Optional but keeps output organized.</li>
+<li><code>test(name, fn)</code> / <code>it(name, fn)</code> &mdash; one test case. The name should read like a sentence describing the expected behavior.</li>
+<li><code>expect(value)</code> &mdash; wraps the value you're checking.</li>
+<li><strong>Matcher</strong> &mdash; the assertion attached to expect (<code>.toBe()</code>, <code>.toEqual()</code>&hellip;). It defines <em>what</em> you're checking.</li>
+</ul>
+<h3>The AAA pattern &mdash; structure every test this way</h3>
+<p>Good tests have three clear phases. Naming them in your head keeps tests readable:</p>
+<div class="code"><div class="head"><span class="lang">Arrange &middot; Act &middot; Assert</span><button class="copy">copy</button></div><pre><code><span class="fn">test</span>(<span class="str">'applies a discount'</span>, () <span class="op">=&gt;</span> {
+  <span class="cmt">// 1. ARRANGE - set up data &amp; preconditions</span>
+  <span class="kw">const</span> <span class="var">cart</span> <span class="op">=</span> { <span class="pr">total</span>: <span class="num">100</span> }
+
+  <span class="cmt">// 2. ACT - run the thing you're testing</span>
+  <span class="kw">const</span> <span class="var">result</span> <span class="op">=</span> <span class="fn">applyDiscount</span>(<span class="var">cart</span>, <span class="num">0.1</span>)
+
+  <span class="cmt">// 3. ASSERT - check the outcome is what you expect</span>
+  <span class="fn">expect</span>(<span class="var">result</span>.<span class="pr">total</span>).<span class="fn">toBe</span>(<span class="num">90</span>)
+})</code></pre></div>
+<h3>The matchers you'll use constantly</h3>
+<table>
+<tr><th>Matcher</th><th>Checks</th></tr>
+<tr><td><code>.toBe(x)</code></td><td>Exact equality (primitives: numbers, strings, booleans)</td></tr>
+<tr><td><code>.toEqual(obj)</code></td><td>Deep equality (objects/arrays &mdash; compares contents)</td></tr>
+<tr><td><code>.toBeTruthy()</code> / <code>.toBeFalsy()</code></td><td>Truthiness</td></tr>
+<tr><td><code>.toContain(x)</code></td><td>Array/string includes a value</td></tr>
+<tr><td><code>.toHaveLength(n)</code></td><td>Array/string length</td></tr>
+<tr><td><code>.toThrow()</code></td><td>A function throws an error</td></tr>
+<tr><td><code>.toHaveBeenCalledWith(...)</code></td><td>A mock function was called with given args</td></tr>
+<tr><td><code>.not</code></td><td>Negates any matcher: <code>expect(x).not.toBe(5)</code></td></tr>
+</table>
+<div class="note warn"><span class="ico">&#9888;&#65039;</span><div class="body"><strong><code>toBe</code> vs <code>toEqual</code> &mdash; a classic gotcha.</strong> <code>toBe</code> checks they're the <em>same reference</em> &mdash; perfect for <code>5</code> or <code>"hi"</code>, but <code>{a:1}</code> is never <code>toBe</code> another <code>{a:1}</code> (different objects in memory). For objects and arrays use <code>toEqual</code>, which compares their contents.</div></div>
+<h3>Setup &amp; teardown hooks</h3>
+<div class="code"><div class="head"><span class="lang">Lifecycle hooks</span></div><pre><code><span class="fn">beforeEach</span>(() <span class="op">=&gt;</span> { <span class="cmt">/* runs before EVERY test - reset state */</span> })
+<span class="fn">afterEach</span>(() <span class="op">=&gt;</span> {  <span class="cmt">/* runs after every test - clean up */</span> })
+<span class="fn">beforeAll</span>(() <span class="op">=&gt;</span> {  <span class="cmt">/* runs once before all tests in the block */</span> })
+<span class="fn">afterAll</span>(() <span class="op">=&gt;</span> {   <span class="cmt">/* runs once after all tests */</span> })</code></pre></div>
+<div class="ex"><div class="eh"><span class="enum">EX 02</span><span class="etitle">Write real tests</span></div><ul>
+<li><span class="chk"></span><span>Write a test for a <code>capitalize(str)</code> function using AAA.</span></li>
+<li><span class="chk"></span><span>Use <code>toEqual</code> to test a function that returns an object.</span></li>
+<li><span class="chk"></span><span>Write a test asserting a function <code>throws</code> on bad input.</span></li>
+<li><span class="chk"></span><span>Group 3 related tests under one <code>describe</code>.</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+<section id="s3">
+<div class="tag">Unit &amp; components &middot; 03</div>
+<h2><span class="emoji">&#128300;</span>Unit testing</h2>
+<p class="intro">Unit tests check a single piece of logic in isolation &mdash; a pure function, a utility, a reducer. They're the fastest, cheapest, most numerous tests and the best place to start.</p>
+<h3>The tools: Jest &amp; Vitest</h3>
+<p>A <strong>test runner</strong> finds your test files, runs them, and reports results. The two dominant choices:</p>
+<table>
+<tr><th></th><th>Jest</th><th>Vitest</th></tr>
+<tr><td>What</td><td>The long-standing standard, from Meta</td><td>Modern, built for Vite projects</td></tr>
+<tr><td>Speed</td><td>Fast</td><td class="y">Faster (esp. with Vite)</td></tr>
+<tr><td>API</td><td>describe/test/expect</td><td class="y">Nearly identical to Jest</td></tr>
+<tr><td>Use when</td><td>Existing/CRA/Next projects</td><td>New Vite-based projects</td></tr>
+</table>
+<div class="note info"><span class="ico">&#128161;</span><div class="body">Their APIs are so similar that everything in this course works in both &mdash; just the import/config differs. Learn one, you know both. Vitest is increasingly the default for new Vite apps; Jest still dominates existing codebases.</div></div>
+<h3>The ideal unit test target: a pure function</h3>
+<p>A <strong>pure function</strong> has no side effects &mdash; same input always gives the same output, no network/DOM/randomness. These are trivial and delightful to test, which is itself a reason to push logic into pure functions (a tie-in to your architecture course: separate logic from UI and it becomes testable).</p>
+<div class="code"><div class="head"><span class="lang">cartTotal.js + cartTotal.test.js</span><button class="copy">copy</button></div><pre><code><span class="cmt">// the code under test - pure, no I/O</span>
+<span class="kw">export function</span> <span class="fn">cartTotal</span>(items, taxRate) {
+  <span class="kw">const</span> <span class="var">subtotal</span> <span class="op">=</span> items.<span class="fn">reduce</span>((sum, i) <span class="op">=&gt;</span> sum <span class="op">+</span> i.price <span class="op">*</span> i.qty, <span class="num">0</span>)
+  <span class="kw">return</span> <span class="var">subtotal</span> <span class="op">*</span> (<span class="num">1</span> <span class="op">+</span> taxRate)
+}
+
+<span class="cmt">// the tests</span>
+<span class="fn">describe</span>(<span class="str">'cartTotal'</span>, () <span class="op">=&gt;</span> {
+  <span class="fn">test</span>(<span class="str">'sums items and applies tax'</span>, () <span class="op">=&gt;</span> {
+    <span class="kw">const</span> <span class="var">items</span> <span class="op">=</span> [{ price: <span class="num">10</span>, qty: <span class="num">2</span> }, { price: <span class="num">5</span>, qty: <span class="num">1</span> }]
+    <span class="fn">expect</span>(<span class="fn">cartTotal</span>(<span class="var">items</span>, <span class="num">0.1</span>)).<span class="fn">toBe</span>(<span class="num">27.5</span>)   <span class="cmt">// (25) * 1.1</span>
+  })
+
+  <span class="fn">test</span>(<span class="str">'returns 0 for an empty cart'</span>, () <span class="op">=&gt;</span> {
+    <span class="fn">expect</span>(<span class="fn">cartTotal</span>([], <span class="num">0.1</span>)).<span class="fn">toBe</span>(<span class="num">0</span>)
+  })
+})</code></pre></div>
+<h3>Test the edges, not just the happy path</h3>
+<p>The bugs hide in edge cases. For each function, ask: what about empty input? zero? negative numbers? null/undefined? very large values? Each becomes a test.</p>
+<div class="note pro"><span class="ico">&#128640;</span><div class="body"><strong>Parameterized tests</strong> let you run the same test with many inputs without repetition &mdash; <code>test.each([...])</code> in Jest/Vitest. Great for checking a function against a table of input/output pairs in one block.</div></div>
+<div class="ex"><div class="eh"><span class="enum">EX 03</span><span class="etitle">Unit test logic</span></div><ul>
+<li><span class="chk"></span><span>Set up Vitest or Jest in a project and run your first passing test.</span></li>
+<li><span class="chk"></span><span>Write tests for a <code>formatPrice</code> function including zero and large values.</span></li>
+<li><span class="chk"></span><span>Add an edge-case test that you expect to fail, watch it fail, then fix the code.</span></li>
+<li><span class="chk"></span><span>Convert repetitive tests into one <code>test.each</code>.</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+
+<section id="s4">
+<div class="tag">Unit &amp; components &middot; 04</div>
+<h2><span class="emoji">&#9883;&#65039;</span>Testing components with React Testing Library</h2>
+<p class="intro">React Testing Library (RTL) is the standard for testing React components. Its whole philosophy is to test components <strong>the way a user actually uses them</strong> &mdash; not by poking at internal state.</p>
+<h3>The guiding principle</h3>
+<div class="note ok"><span class="ico">&#9989;</span><div class="body">RTL's motto: <strong>"The more your tests resemble the way your software is used, the more confidence they give you."</strong> So RTL pushes you to find elements the way a user/screen-reader would (by visible text, by role, by label) and interact the way a user would (click, type) &mdash; never by class names, IDs, or component internals. A pleasant side effect: tests like this also nudge you toward accessible markup.</div></div>
+<h3>Render, query, assert</h3>
+<div class="code"><div class="head"><span class="lang">Greeting.test.jsx</span><button class="copy">copy</button></div><pre><code><span class="kw">import</span> { render, screen } <span class="kw">from</span> <span class="str">'@testing-library/react'</span>
+<span class="kw">import</span> { Greeting } <span class="kw">from</span> <span class="str">'./Greeting'</span>
+
+<span class="fn">test</span>(<span class="str">'shows the user name'</span>, () <span class="op">=&gt;</span> {
+  <span class="cmt">// 1. render the component into a test DOM</span>
+  <span class="fn">render</span>(&lt;<span class="tg">Greeting</span> name=<span class="str">"Alice"</span> /&gt;)
+
+  <span class="cmt">// 2. query the DOM like a user would (by visible text)</span>
+  <span class="kw">const</span> <span class="var">heading</span> <span class="op">=</span> screen.<span class="fn">getByText</span>(<span class="str">'Hello, Alice'</span>)
+
+  <span class="cmt">// 3. assert it's there</span>
+  <span class="fn">expect</span>(<span class="var">heading</span>).<span class="fn">toBeInTheDocument</span>()
+})</code></pre></div>
+<ul>
+<li><code>render()</code> &mdash; mounts the component into a simulated DOM (jsdom).</li>
+<li><code>screen</code> &mdash; the object you query the rendered output through.</li>
+<li><code>toBeInTheDocument()</code> &mdash; a matcher from <code>@testing-library/jest-dom</code> for DOM assertions.</li>
+</ul>
+<h3>The query priority (use them in this order)</h3>
+<p>RTL gives you several ways to find elements, and the order is intentional &mdash; prefer the ones a real user relies on:</p>
+<table>
+<tr><th>Priority</th><th>Query</th><th>Finds by</th></tr>
+<tr><td>1 (best)</td><td><code>getByRole</code></td><td>Accessibility role (button, heading, textbox) + name</td></tr>
+<tr><td>2</td><td><code>getByLabelText</code></td><td>Form field's label &mdash; how users fill forms</td></tr>
+<tr><td>3</td><td><code>getByText</code></td><td>Visible text content</td></tr>
+<tr><td>4</td><td><code>getByPlaceholderText</code></td><td>Input placeholder / value</td></tr>
+<tr><td>last resort</td><td><code>getByTestId</code></td><td>A <code>data-testid</code> attribute you add</td></tr>
+</table>
+<div class="note warn"><span class="ico">&#9888;&#65039;</span><div class="body"><strong>Avoid <code>getByTestId</code> unless nothing else works.</strong> Test IDs are invisible to users and don't verify accessibility. Reach for <code>getByRole</code> first &mdash; it doubles as an accessibility check, since if RTL can't find your button by role, a screen reader can't either.</div></div>
+<h3>The three query variants</h3>
+<ul>
+<li><code>getBy...</code> &mdash; element must exist now, or the test throws. Use for things that should be present.</li>
+<li><code>queryBy...</code> &mdash; returns <code>null</code> if absent (doesn't throw). Use to assert something is <em>not</em> there.</li>
+<li><code>findBy...</code> &mdash; returns a Promise, waits for the element to appear. Use for async content (after a fetch).</li>
+</ul>
+<div class="code"><div class="head"><span class="lang">Choosing the variant</span></div><pre><code><span class="fn">expect</span>(screen.<span class="fn">getByRole</span>(<span class="str">'button'</span>)).<span class="fn">toBeInTheDocument</span>()       <span class="cmt">// is there now</span>
+<span class="fn">expect</span>(screen.<span class="fn">queryByText</span>(<span class="str">'Error'</span>)).<span class="fn">not</span>.<span class="fn">toBeInTheDocument</span>() <span class="cmt">// is NOT there</span>
+<span class="fn">expect</span>(<span class="kw">await</span> screen.<span class="fn">findByText</span>(<span class="str">'Loaded!'</span>)).<span class="fn">toBeInTheDocument</span>() <span class="cmt">// appears later</span></code></pre></div>
+<div class="ex"><div class="eh"><span class="enum">EX 04</span><span class="etitle">Render &amp; query</span></div><ul>
+<li><span class="chk"></span><span>Install RTL + jest-dom and render a simple component in a test.</span></li>
+<li><span class="chk"></span><span>Query a button with <code>getByRole('button', { name: ... })</code>.</span></li>
+<li><span class="chk"></span><span>Assert an error message is NOT shown using <code>queryBy</code>.</span></li>
+<li><span class="chk"></span><span>Explain why <code>getByRole</code> beats <code>getByTestId</code>.</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+
+<section id="s5">
+<div class="tag">Unit &amp; components &middot; 05</div>
+<h2><span class="emoji">&#128433;&#65039;</span>Simulating user interactions</h2>
+<p class="intro">Components are interactive, so the real value is testing what happens when a user clicks, types, and submits. <code>user-event</code> simulates those actions realistically.</p>
+<h3>user-event vs fireEvent</h3>
+<p>There are two ways to trigger interactions. <strong>Prefer <code>@testing-library/user-event</code></strong> &mdash; it simulates the <em>full</em> sequence a real user causes (focus, keydown, keypress, input, keyup&hellip;), whereas the older <code>fireEvent</code> fires a single raw event. user-event is more realistic, which is the whole point.</p>
+<div class="code"><div class="head"><span class="lang">Counter.test.jsx</span><button class="copy">copy</button></div><pre><code><span class="kw">import</span> { render, screen } <span class="kw">from</span> <span class="str">'@testing-library/react'</span>
+<span class="kw">import</span> userEvent <span class="kw">from</span> <span class="str">'@testing-library/user-event'</span>
+<span class="kw">import</span> { Counter } <span class="kw">from</span> <span class="str">'./Counter'</span>
+
+<span class="fn">test</span>(<span class="str">'increments when clicked'</span>, <span class="kw">async</span> () <span class="op">=&gt;</span> {
+  <span class="kw">const</span> <span class="var">user</span> <span class="op">=</span> userEvent.<span class="fn">setup</span>()
+  <span class="fn">render</span>(&lt;<span class="tg">Counter</span> /&gt;)
+
+  <span class="cmt">// the user clicks the + button</span>
+  <span class="kw">await</span> <span class="var">user</span>.<span class="fn">click</span>(screen.<span class="fn">getByRole</span>(<span class="str">'button'</span>, { name: <span class="str">'+'</span> }))
+
+  <span class="cmt">// assert the visible result changed</span>
+  <span class="fn">expect</span>(screen.<span class="fn">getByText</span>(<span class="str">'Count: 1'</span>)).<span class="fn">toBeInTheDocument</span>()
+})</code></pre></div>
+<div class="note info"><span class="ico">&#128161;</span><div class="body">user-event actions are <strong>async</strong> &mdash; always <code>await</code> them, and make the test function <code>async</code>. Call <code>userEvent.setup()</code> once at the top of the test before rendering.</div></div>
+<h3>Testing a form end-to-end</h3>
+<div class="code"><div class="head"><span class="lang">LoginForm.test.jsx</span><button class="copy">copy</button></div><pre><code><span class="fn">test</span>(<span class="str">'submits the email and password'</span>, <span class="kw">async</span> () <span class="op">=&gt;</span> {
+  <span class="kw">const</span> <span class="var">user</span> <span class="op">=</span> userEvent.<span class="fn">setup</span>()
+  <span class="kw">const</span> <span class="var">onSubmit</span> <span class="op">=</span> <span class="fn">vi</span>.<span class="fn">fn</span>()        <span class="cmt">// a mock fn (see s6)</span>
+  <span class="fn">render</span>(&lt;<span class="tg">LoginForm</span> onSubmit={onSubmit} /&gt;)
+
+  <span class="cmt">// type into fields found by their label</span>
+  <span class="kw">await</span> <span class="var">user</span>.<span class="fn">type</span>(screen.<span class="fn">getByLabelText</span>(<span class="str">'Email'</span>), <span class="str">'a@test.com'</span>)
+  <span class="kw">await</span> <span class="var">user</span>.<span class="fn">type</span>(screen.<span class="fn">getByLabelText</span>(<span class="str">'Password'</span>), <span class="str">'secret'</span>)
+  <span class="kw">await</span> <span class="var">user</span>.<span class="fn">click</span>(screen.<span class="fn">getByRole</span>(<span class="str">'button'</span>, { name: <span class="str">/sign in/i</span> }))
+
+  <span class="cmt">// assert the form called onSubmit with the right data</span>
+  <span class="fn">expect</span>(<span class="var">onSubmit</span>).<span class="fn">toHaveBeenCalledWith</span>({
+    email: <span class="str">'a@test.com'</span>, password: <span class="str">'secret'</span>
+  })
+})</code></pre></div>
+<p>Notice: this test reads exactly like a manual test script &mdash; type email, type password, click sign in, expect submission. That's the RTL philosophy in action. It tests the <em>behavior</em>, so it survives any internal refactor.</p>
+<h3>Common interactions</h3>
+<table>
+<tr><th>Action</th><th>Code</th></tr>
+<tr><td>Click</td><td><code>await user.click(element)</code></td></tr>
+<tr><td>Type</td><td><code>await user.type(input, 'text')</code></td></tr>
+<tr><td>Clear a field</td><td><code>await user.clear(input)</code></td></tr>
+<tr><td>Select dropdown option</td><td><code>await user.selectOptions(select, 'value')</code></td></tr>
+<tr><td>Check a checkbox</td><td><code>await user.click(checkbox)</code></td></tr>
+<tr><td>Keyboard</td><td><code>await user.keyboard('{Enter}')</code></td></tr>
+</table>
+<div class="ex"><div class="eh"><span class="enum">EX 05</span><span class="etitle">Test interactions</span></div><ul>
+<li><span class="chk"></span><span>Test a counter that increments and decrements on button clicks.</span></li>
+<li><span class="chk"></span><span>Test a form that calls onSubmit with the typed values.</span></li>
+<li><span class="chk"></span><span>Test that a submit button is disabled until the form is valid.</span></li>
+<li><span class="chk"></span><span>Test a toggle (e.g. show/hide password).</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+<section id="s6">
+<div class="tag">Mocking &middot; 06</div>
+<h2><span class="emoji">&#127917;</span>Mocks, stubs &amp; spies</h2>
+<p class="intro">A test should check <em>one thing</em> in isolation. But real code depends on other things &mdash; APIs, timers, other modules. <strong>Mocking</strong> is replacing those dependencies with fake versions you control, so your test stays focused and fast.</p>
+<h3>Why mock at all?</h3>
+<p>Imagine testing a "checkout" function that charges a credit card. You don't want your test to <em>actually charge a card</em>, hit a real payment server (slow, flaky, costs money), or depend on the internet. You replace the payment module with a fake that instantly returns "success" &mdash; now you can test your checkout logic reliably and offline.</p>
+<div class="analogy"><div class="label">Movie stunt doubles</div><p>A film doesn't risk the lead actor in a dangerous scene &mdash; it uses a stunt double that looks the part and does exactly what's needed. A mock is a stunt double for a real dependency: it stands in convincingly so you can test the scene (your code) without the risk, cost, or unpredictability of the real thing.</p></div>
+<h3>The terminology (people use these loosely)</h3>
+<ul>
+<li><strong>Mock</strong> &mdash; a fake function/object you control; you can check how it was called.</li>
+<li><strong>Stub</strong> &mdash; a fake that returns canned values (a mock focused on output).</li>
+<li><strong>Spy</strong> &mdash; wraps a <em>real</em> function to record how it was called, optionally still running it.</li>
+<li><strong>Fake</strong> &mdash; a working but simplified implementation (e.g. an in-memory database).</li>
+</ul>
+<div class="note info"><span class="ico">&#128161;</span><div class="body">In practice with Jest/Vitest you'll mostly use one tool &mdash; <code>jest.fn()</code> / <code>vi.fn()</code> &mdash; and the distinctions blur. Don't stress the vocabulary; understand the <em>purpose</em>: replace a dependency and/or record how it was used.</div></div>
+<h3>Mock functions</h3>
+<div class="code"><div class="head"><span class="lang">Creating and inspecting a mock fn</span><button class="copy">copy</button></div><pre><code><span class="cmt">// (Jest) jest.fn()  -  (Vitest) vi.fn() - same idea</span>
+<span class="kw">const</span> <span class="var">onClick</span> <span class="op">=</span> <span class="fn">vi</span>.<span class="fn">fn</span>()
+
+<span class="fn">onClick</span>(<span class="str">'hello'</span>)
+
+<span class="fn">expect</span>(<span class="var">onClick</span>).<span class="fn">toHaveBeenCalled</span>()              <span class="cmt">// was it called?</span>
+<span class="fn">expect</span>(<span class="var">onClick</span>).<span class="fn">toHaveBeenCalledTimes</span>(<span class="num">1</span>)        <span class="cmt">// how many times?</span>
+<span class="fn">expect</span>(<span class="var">onClick</span>).<span class="fn">toHaveBeenCalledWith</span>(<span class="str">'hello'</span>)   <span class="cmt">// with what args?</span>
+
+<span class="cmt">// make it return a value:</span>
+<span class="kw">const</span> <span class="var">getUser</span> <span class="op">=</span> <span class="fn">vi</span>.<span class="fn">fn</span>().<span class="fn">mockReturnValue</span>({ name: <span class="str">'Alice'</span> })
+<span class="cmt">// or an async value:</span>
+<span class="kw">const</span> <span class="var">fetchUser</span> <span class="op">=</span> <span class="fn">vi</span>.<span class="fn">fn</span>().<span class="fn">mockResolvedValue</span>({ name: <span class="str">'Bob'</span> })</code></pre></div>
+<h3>Mocking whole modules</h3>
+<div class="code"><div class="head"><span class="lang">Replacing a module's exports</span><button class="copy">copy</button></div><pre><code><span class="cmt">// replace './api' so it never makes real requests in this test file</span>
+<span class="fn">vi</span>.<span class="fn">mock</span>(<span class="str">'./api'</span>, () <span class="op">=&gt;</span> ({
+  <span class="fn">getProducts</span>: <span class="fn">vi</span>.<span class="fn">fn</span>().<span class="fn">mockResolvedValue</span>([{ id: <span class="num">1</span>, name: <span class="str">'Shoe'</span> }])
+}))</code></pre></div>
+<h3>Mocking timers</h3>
+<p>Testing code with <code>setTimeout</code> or debounce? You don't want to actually wait. Fake timers let you fast-forward time instantly.</p>
+<div class="code"><div class="head"><span class="lang">Fake timers</span></div><pre><code><span class="fn">vi</span>.<span class="fn">useFakeTimers</span>()
+<span class="fn">doSomethingAfter</span>(<span class="num">5000</span>)
+<span class="fn">vi</span>.<span class="fn">advanceTimersByTime</span>(<span class="num">5000</span>)   <span class="cmt">// jump 5s instantly - no real waiting</span>
+<span class="fn">expect</span>(<span class="op">...</span>).<span class="fn">toHaveBeenCalled</span>()</code></pre></div>
+<div class="note warn"><span class="ico">&#9888;&#65039;</span><div class="body"><strong>Don't over-mock.</strong> Every mock is an assumption that "the real thing behaves like this." Mock too much and you're testing your fakes, not your app &mdash; tests pass while production breaks. Mock the <em>boundaries</em> (network, time, randomness, third-party SDKs); keep real the code you actually want to verify.</div></div>
+<div class="ex"><div class="eh"><span class="enum">EX 06</span><span class="etitle">Mock dependencies</span></div><ul>
+<li><span class="chk"></span><span>Pass a mock <code>onClick</code> to a button and assert it was called with the right arg.</span></li>
+<li><span class="chk"></span><span>Mock a module so a function returns canned data.</span></li>
+<li><span class="chk"></span><span>Use fake timers to test a debounced function without waiting.</span></li>
+<li><span class="chk"></span><span>List 3 things worth mocking and 1 thing you should NOT mock.</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+
+<section id="s7">
+<div class="tag">Mocking &middot; 07</div>
+<h2><span class="emoji">&#127760;</span>Mocking the network with MSW</h2>
+<p class="intro">Most frontend components fetch data. You need to test them without hitting a real server. The modern best practice is <strong>MSW (Mock Service Worker)</strong> &mdash; and it's a meaningfully better approach than mocking <code>fetch</code> directly.</p>
+<h3>Why MSW over mocking fetch</h3>
+<p>You <em>could</em> mock <code>fetch</code>/axios directly, but that couples your test to <em>how</em> you make requests. MSW instead <strong>intercepts requests at the network level</strong> and returns fake responses &mdash; so your app code runs completely unchanged, exactly as in production. Your component still calls real fetch/axios/TanStack Query; MSW just answers the request with your fake data.</p>
+<div class="note ok"><span class="ico">&#9989;</span><div class="body">The big win: <strong>the same mock definitions work in tests, in Storybook, and in local development.</strong> And because you're not mocking your HTTP client, you can swap fetch for axios for TanStack Query without touching a single test. It's the most realistic way to fake the network short of a real server.</div></div>
+<h3>Setting it up</h3>
+<div class="code"><div class="head"><span class="lang">handlers.js - define fake endpoints</span><button class="copy">copy</button></div><pre><code><span class="kw">import</span> { http, HttpResponse } <span class="kw">from</span> <span class="str">'msw'</span>
+
+<span class="kw">export const</span> <span class="var">handlers</span> <span class="op">=</span> [
+  <span class="cmt">// when the app GETs /api/products, return this fake list</span>
+  http.<span class="fn">get</span>(<span class="str">'/api/products'</span>, () <span class="op">=&gt;</span> {
+    <span class="kw">return</span> HttpResponse.<span class="fn">json</span>([
+      { id: <span class="num">1</span>, name: <span class="str">'Shoe'</span>, price: <span class="num">50</span> },
+      { id: <span class="num">2</span>, name: <span class="str">'Hat'</span>,  price: <span class="num">20</span> }
+    ])
+  })
+]</code></pre></div>
+<div class="code"><div class="head"><span class="lang">test setup - start the mock server</span><button class="copy">copy</button></div><pre><code><span class="kw">import</span> { setupServer } <span class="kw">from</span> <span class="str">'msw/node'</span>
+<span class="kw">import</span> { handlers } <span class="kw">from</span> <span class="str">'./handlers'</span>
+
+<span class="kw">const</span> <span class="var">server</span> <span class="op">=</span> <span class="fn">setupServer</span>(<span class="op">...</span>handlers)
+
+<span class="fn">beforeAll</span>(() <span class="op">=&gt;</span> server.<span class="fn">listen</span>())   <span class="cmt">// start intercepting</span>
+<span class="fn">afterEach</span>(() <span class="op">=&gt;</span> server.<span class="fn">resetHandlers</span>())  <span class="cmt">// reset between tests</span>
+<span class="fn">afterAll</span>(() <span class="op">=&gt;</span> server.<span class="fn">close</span>())     <span class="cmt">// stop after all tests</span></code></pre></div>
+<h3>Testing a component that fetches</h3>
+<div class="code"><div class="head"><span class="lang">ProductList.test.jsx</span><button class="copy">copy</button></div><pre><code><span class="fn">test</span>(<span class="str">'shows products from the API'</span>, <span class="kw">async</span> () <span class="op">=&gt;</span> {
+  <span class="fn">render</span>(&lt;<span class="tg">ProductList</span> /&gt;)
+
+  <span class="cmt">// initially the loading state shows</span>
+  <span class="fn">expect</span>(screen.<span class="fn">getByText</span>(<span class="str">/loading/i</span>)).<span class="fn">toBeInTheDocument</span>()
+
+  <span class="cmt">// findBy WAITS for the fetched data to appear (async)</span>
+  <span class="fn">expect</span>(<span class="kw">await</span> screen.<span class="fn">findByText</span>(<span class="str">'Shoe'</span>)).<span class="fn">toBeInTheDocument</span>()
+  <span class="fn">expect</span>(screen.<span class="fn">getByText</span>(<span class="str">'Hat'</span>)).<span class="fn">toBeInTheDocument</span>()
+})</code></pre></div>
+<h3>Testing error &amp; empty states (the parts people forget)</h3>
+<p>Override a handler in a single test to return an error or empty data &mdash; letting you verify those critical states without a real failing server:</p>
+<div class="code"><div class="head"><span class="lang">Override for one test</span><button class="copy">copy</button></div><pre><code><span class="fn">test</span>(<span class="str">'shows an error when the API fails'</span>, <span class="kw">async</span> () <span class="op">=&gt;</span> {
+  server.<span class="fn">use</span>(
+    http.<span class="fn">get</span>(<span class="str">'/api/products'</span>, () <span class="op">=&gt;</span>
+      <span class="kw">new</span> HttpResponse(<span class="kw">null</span>, { status: <span class="num">500</span> }))
+  )
+  <span class="fn">render</span>(&lt;<span class="tg">ProductList</span> /&gt;)
+  <span class="fn">expect</span>(<span class="kw">await</span> screen.<span class="fn">findByText</span>(<span class="str">/something went wrong/i</span>)).<span class="fn">toBeInTheDocument</span>()
+})</code></pre></div>
+<div class="ex"><div class="eh"><span class="enum">EX 07</span><span class="etitle">Mock the network</span></div><ul>
+<li><span class="chk"></span><span>Set up MSW with a handler returning a fake list.</span></li>
+<li><span class="chk"></span><span>Test that a component renders the fetched data (use <code>findBy</code>).</span></li>
+<li><span class="chk"></span><span>Override the handler to return 500 and test the error state.</span></li>
+<li><span class="chk"></span><span>Test the empty state (handler returns <code>[]</code>).</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+
+<section id="s8">
+<div class="tag">Mocking &middot; 08</div>
+<h2><span class="emoji">&#8987;</span>Testing async code &amp; hooks</h2>
+<p class="intro">UIs are full of asynchronous behavior &mdash; data arrives later, states transition over time. Testing it correctly means <em>waiting properly</em> instead of guessing.</p>
+<h3>The golden rule: never use arbitrary delays</h3>
+<div class="note bad"><span class="ico">&#128680;</span><div class="body"><strong>Never <code>setTimeout</code> in a test hoping the UI updated.</strong> It's flaky (sometimes too short, sometimes wasting time) and a top cause of unreliable tests. Instead use RTL's waiting tools, which poll until the condition is met or time out cleanly.</div></div>
+<h3>The three ways to wait</h3>
+<div class="code"><div class="head"><span class="lang">Waiting for async UI</span><button class="copy">copy</button></div><pre><code><span class="cmt">// 1. findBy - wait for an element to APPEAR</span>
+<span class="fn">expect</span>(<span class="kw">await</span> screen.<span class="fn">findByText</span>(<span class="str">'Done'</span>)).<span class="fn">toBeInTheDocument</span>()
+
+<span class="cmt">// 2. waitFor - wait until an assertion passes</span>
+<span class="kw">await</span> <span class="fn">waitFor</span>(() <span class="op">=&gt;</span> {
+  <span class="fn">expect</span>(<span class="var">mockFn</span>).<span class="fn">toHaveBeenCalled</span>()
+})
+
+<span class="cmt">// 3. waitForElementToBeRemoved - wait for something to DISAPPEAR</span>
+<span class="kw">await</span> <span class="fn">waitForElementToBeRemoved</span>(() <span class="op">=&gt;</span> screen.<span class="fn">queryByText</span>(<span class="str">/loading/i</span>))</code></pre></div>
+<h3>The loading -&gt; loaded -&gt; error lifecycle</h3>
+<p>A data component moves through states. Test the meaningful transitions:</p>
+<div class="code"><div class="head"><span class="lang">Testing the full lifecycle</span><button class="copy">copy</button></div><pre><code><span class="fn">test</span>(<span class="str">'loading then content'</span>, <span class="kw">async</span> () <span class="op">=&gt;</span> {
+  <span class="fn">render</span>(&lt;<span class="tg">UserProfile</span> id={<span class="num">1</span>} /&gt;)
+
+  <span class="fn">expect</span>(screen.<span class="fn">getByText</span>(<span class="str">/loading/i</span>)).<span class="fn">toBeInTheDocument</span>()   <span class="cmt">// loading</span>
+  <span class="fn">expect</span>(<span class="kw">await</span> screen.<span class="fn">findByText</span>(<span class="str">'Alice'</span>)).<span class="fn">toBeInTheDocument</span>() <span class="cmt">// loaded</span>
+  <span class="fn">expect</span>(screen.<span class="fn">queryByText</span>(<span class="str">/loading/i</span>)).<span class="fn">not</span>.<span class="fn">toBeInTheDocument</span>() <span class="cmt">// gone</span>
+})</code></pre></div>
+<h3>Testing custom hooks</h3>
+<p>For hooks with logic you want to test directly (without a component), use <code>renderHook</code>. Wrap state updates in <code>act()</code> so React flushes them before you assert.</p>
+<div class="code"><div class="head"><span class="lang">useCounter.test.js</span><button class="copy">copy</button></div><pre><code><span class="kw">import</span> { renderHook, act } <span class="kw">from</span> <span class="str">'@testing-library/react'</span>
+<span class="kw">import</span> { useCounter } <span class="kw">from</span> <span class="str">'./useCounter'</span>
+
+<span class="fn">test</span>(<span class="str">'increments'</span>, () <span class="op">=&gt;</span> {
+  <span class="kw">const</span> { result } <span class="op">=</span> <span class="fn">renderHook</span>(() <span class="op">=&gt;</span> <span class="fn">useCounter</span>())
+
+  <span class="fn">expect</span>(result.<span class="pr">current</span>.<span class="pr">count</span>).<span class="fn">toBe</span>(<span class="num">0</span>)
+
+  <span class="fn">act</span>(() <span class="op">=&gt;</span> result.<span class="pr">current</span>.<span class="fn">increment</span>())  <span class="cmt">// trigger a state update</span>
+
+  <span class="fn">expect</span>(result.<span class="pr">current</span>.<span class="pr">count</span>).<span class="fn">toBe</span>(<span class="num">1</span>)
+})</code></pre></div>
+<div class="note info"><span class="ico">&#128161;</span><div class="body"><strong>When to use <code>renderHook</code>:</strong> for reusable hooks with non-trivial logic. For hooks that mostly wire up a component, prefer testing them <em>through</em> the component (more realistic). Test the hook directly only when the logic is worth isolating.</div></div>
+<div class="ex"><div class="eh"><span class="enum">EX 08</span><span class="etitle">Handle async</span></div><ul>
+<li><span class="chk"></span><span>Test that a loading spinner shows then disappears after data loads.</span></li>
+<li><span class="chk"></span><span>Use <code>waitFor</code> to assert a callback eventually fired.</span></li>
+<li><span class="chk"></span><span>Test a <code>useToggle</code> custom hook with <code>renderHook</code> + <code>act</code>.</span></li>
+<li><span class="chk"></span><span>Refactor a test that uses setTimeout into <code>findBy</code>/<code>waitFor</code>.</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+<section id="s9">
+<div class="tag">Higher levels &middot; 09</div>
+<h2><span class="emoji">&#128279;</span>Integration testing</h2>
+<p class="intro">Integration tests verify that <strong>several units work together correctly</strong> &mdash; multiple components, state, and (mocked) data combining into a real feature. For frontend, this is the highest-value layer (the Testing Trophy's peak).</p>
+<h3>Unit vs integration - the difference in practice</h3>
+<ul>
+<li>A <strong>unit test</strong> checks <code>cartTotal()</code> returns the right number.</li>
+<li>An <strong>integration test</strong> checks: render the cart page &rarr; add an item &rarr; the displayed total updates &rarr; the checkout button enables. Multiple pieces collaborating, tested as a user would experience them.</li>
+</ul>
+<p>You're not testing each component in isolation; you're testing a <em>slice of the app</em> doing something meaningful. MSW (Section 07) usually supplies the data so it stays fast and deterministic.</p>
+<h3>An integration test in full</h3>
+<div class="code"><div class="head"><span class="lang">CartFlow.test.jsx</span><button class="copy">copy</button></div><pre><code><span class="fn">test</span>(<span class="str">'adding a product updates the cart total'</span>, <span class="kw">async</span> () <span class="op">=&gt;</span> {
+  <span class="kw">const</span> <span class="var">user</span> <span class="op">=</span> userEvent.<span class="fn">setup</span>()
+  <span class="cmt">// render a real chunk of the app (products + cart together)</span>
+  <span class="fn">render</span>(&lt;<span class="tg">ShopPage</span> /&gt;)
+
+  <span class="cmt">// products come from MSW; wait for them</span>
+  <span class="kw">const</span> <span class="var">addBtn</span> <span class="op">=</span> <span class="kw">await</span> screen.<span class="fn">findByRole</span>(<span class="str">'button'</span>, { name: <span class="str">/add shoe/i</span> })
+
+  <span class="cmt">// act as a user across multiple components</span>
+  <span class="kw">await</span> <span class="var">user</span>.<span class="fn">click</span>(<span class="var">addBtn</span>)
+
+  <span class="cmt">// assert the cart (a different component) reflects it</span>
+  <span class="fn">expect</span>(screen.<span class="fn">getByText</span>(<span class="str">'Cart total: $50.00'</span>)).<span class="fn">toBeInTheDocument</span>()
+  <span class="fn">expect</span>(screen.<span class="fn">getByRole</span>(<span class="str">'button'</span>, { name: <span class="str">/checkout/i</span> })).<span class="fn">toBeEnabled</span>()
+})</code></pre></div>
+<h3>Testing components that need providers</h3>
+<p>Real components often need context &mdash; a router, a TanStack Query client, a theme provider. Wrap them in the test, ideally via a custom render helper so you don't repeat it:</p>
+<div class="code"><div class="head"><span class="lang">test-utils.jsx - a custom render</span><button class="copy">copy</button></div><pre><code><span class="kw">import</span> { render } <span class="kw">from</span> <span class="str">'@testing-library/react'</span>
+<span class="kw">import</span> { QueryClient, QueryClientProvider } <span class="kw">from</span> <span class="str">'@tanstack/react-query'</span>
+
+<span class="kw">function</span> <span class="fn">renderWithProviders</span>(ui) {
+  <span class="kw">const</span> <span class="var">client</span> <span class="op">=</span> <span class="kw">new</span> <span class="fn">QueryClient</span>()
+  <span class="kw">return</span> <span class="fn">render</span>(
+    &lt;<span class="tg">QueryClientProvider</span> client={client}&gt;{ui}&lt;/<span class="tg">QueryClientProvider</span>&gt;
+  )
+}
+<span class="cmt">// use renderWithProviders(&lt;ShopPage /&gt;) everywhere - no repeated boilerplate</span></code></pre></div>
+<div class="note pro"><span class="ico">&#128640;</span><div class="body"><strong>Why integration tests give the best ROI on the frontend:</strong> they test real user-facing behavior across components, catch bugs in how pieces connect (where most real bugs live), yet run in milliseconds with mocked data. One good integration test can replace a dozen brittle unit tests of individual components.</div></div>
+<div class="ex"><div class="eh"><span class="enum">EX 09</span><span class="etitle">Integrate</span></div><ul>
+<li><span class="chk"></span><span>Build a custom <code>renderWithProviders</code> for your app's providers.</span></li>
+<li><span class="chk"></span><span>Write a test where an action in one component updates another.</span></li>
+<li><span class="chk"></span><span>Combine MSW + user interactions in a single feature test.</span></li>
+<li><span class="chk"></span><span>Test a multi-step flow (e.g. filter a list, then select an item).</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+
+<section id="s10">
+<div class="tag">Higher levels &middot; 10</div>
+<h2><span class="emoji">&#127757;</span>End-to-end (E2E) testing</h2>
+<p class="intro">E2E tests drive a <strong>real browser</strong> through your fully-running app &mdash; clicking, typing, navigating exactly like a user, often hitting a real (or test) backend. They give the highest confidence and catch problems nothing else can.</p>
+<h3>How E2E differs from everything before</h3>
+<p>Unit/integration tests run in a simulated DOM (jsdom) with mocked data. E2E launches an actual browser (Chromium, Firefox, WebKit), loads your real app at a real URL, and tests the whole stack working together &mdash; including things only real browsers reveal: navigation, real network, cookies, redirects, layout.</p>
+<h3>The tools: Playwright &amp; Cypress</h3>
+<table>
+<tr><th></th><th>Playwright</th><th>Cypress</th></tr>
+<tr><td>From</td><td>Microsoft</td><td>Cypress.io</td></tr>
+<tr><td>Browsers</td><td class="y">Chromium, Firefox, WebKit</td><td>Chromium-family, Firefox</td></tr>
+<tr><td>Speed / parallelism</td><td class="y">Excellent</td><td>Good</td></tr>
+<tr><td>Style</td><td>async/await</td><td>chained commands</td></tr>
+<tr><td>Vibe</td><td>Modern default for new projects</td><td>Great DX, very popular</td></tr>
+</table>
+<h3>A Playwright E2E test</h3>
+<div class="code"><div class="head"><span class="lang">checkout.spec.js (Playwright)</span><button class="copy">copy</button></div><pre><code><span class="kw">import</span> { test, expect } <span class="kw">from</span> <span class="str">'@playwright/test'</span>
+
+<span class="fn">test</span>(<span class="str">'user can complete checkout'</span>, <span class="kw">async</span> ({ page }) <span class="op">=&gt;</span> {
+  <span class="kw">await</span> page.<span class="fn">goto</span>(<span class="str">'/products'</span>)              <span class="cmt">// real navigation</span>
+
+  <span class="kw">await</span> page.<span class="fn">getByRole</span>(<span class="str">'button'</span>, { name: <span class="str">/add to cart/i</span> }).<span class="fn">first</span>().<span class="fn">click</span>()
+  <span class="kw">await</span> page.<span class="fn">getByRole</span>(<span class="str">'link'</span>, { name: <span class="str">/cart/i</span> }).<span class="fn">click</span>()
+  <span class="kw">await</span> page.<span class="fn">getByRole</span>(<span class="str">'button'</span>, { name: <span class="str">/checkout/i</span> }).<span class="fn">click</span>()
+
+  <span class="kw">await</span> page.<span class="fn">getByLabel</span>(<span class="str">'Email'</span>).<span class="fn">fill</span>(<span class="str">'a@test.com'</span>)
+  <span class="kw">await</span> page.<span class="fn">getByRole</span>(<span class="str">'button'</span>, { name: <span class="str">/place order/i</span> }).<span class="fn">click</span>()
+
+  <span class="cmt">// assert the success page appears</span>
+  <span class="kw">await</span> <span class="fn">expect</span>(page.<span class="fn">getByText</span>(<span class="str">/order confirmed/i</span>)).<span class="fn">toBeVisible</span>()
+})</code></pre></div>
+<p>Notice the queries (<code>getByRole</code>, <code>getByLabel</code>) mirror RTL &mdash; the user-centric philosophy carries across. If you know RTL, Playwright feels familiar.</p>
+<h3>The trade-offs - use E2E sparingly</h3>
+<div class="grid">
+<div class="card"><h5 style="color:var(--acc)">Strengths</h5><ul><li>Highest confidence - tests the real thing</li><li>Catches integration/navigation bugs</li><li>Tests across real browsers</li></ul></div>
+<div class="card"><h5 style="color:var(--acc5)">Costs</h5><ul><li>Slow (seconds-minutes each)</li><li>More prone to flakiness</li><li>Harder to set up &amp; maintain</li><li>Needs the whole app running</li></ul></div>
+</div>
+<div class="note warn"><span class="ico">&#9888;&#65039;</span><div class="body"><strong>Reserve E2E for critical journeys</strong> &mdash; sign up, log in, checkout, the core thing your product does. A handful of these catch catastrophic breakage. Don't E2E-test every edge case (that's the pyramid talking) &mdash; push detailed cases down to fast integration/unit tests.</div></div>
+<h3>Fighting flakiness</h3>
+<ul>
+<li><strong>Use auto-waiting assertions</strong> &mdash; Playwright/Cypress wait for elements automatically; don't add manual sleeps.</li>
+<li><strong>Make tests independent</strong> &mdash; each should set up its own state and not depend on another test running first.</li>
+<li><strong>Control test data</strong> &mdash; seed a known database state or intercept network so results are deterministic.</li>
+<li><strong>Select by role/text</strong>, not fragile CSS selectors that change with styling.</li>
+</ul>
+<div class="ex"><div class="eh"><span class="enum">EX 10</span><span class="etitle">Go end-to-end</span></div><ul>
+<li><span class="chk"></span><span>Install Playwright and write a test that loads your app and checks the title.</span></li>
+<li><span class="chk"></span><span>Automate a login flow end-to-end.</span></li>
+<li><span class="chk"></span><span>List which 3 user journeys in your app deserve E2E coverage.</span></li>
+<li><span class="chk"></span><span>Name 2 causes of flaky E2E tests and how to fix them.</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+<section id="s11">
+<div class="tag">Practice &middot; 11</div>
+<h2><span class="emoji">&#128202;</span>Coverage &amp; what to test</h2>
+<p class="intro">"How much should I test?" is the question everyone asks. The answer isn't a number &mdash; it's testing the <em>right</em> things. Coverage is a useful tool that's easy to misuse.</p>
+<h3>What code coverage measures</h3>
+<p>Coverage reports the % of your code that ran during tests, broken into:</p>
+<ul>
+<li><strong>Statements</strong> &mdash; % of statements executed.</li>
+<li><strong>Branches</strong> &mdash; % of if/else paths taken (the most telling one).</li>
+<li><strong>Functions</strong> &mdash; % of functions called.</li>
+<li><strong>Lines</strong> &mdash; % of lines run.</li>
+</ul>
+<div class="code"><div class="head"><span class="lang">A coverage report</span></div><pre><code>File          | % Stmts | % Branch | % Funcs | % Lines
+--------------|---------|----------|---------|--------
+cartTotal.js  |   <span class="pass">100</span>   |   <span class="pass">100</span>    |   <span class="pass">100</span>   |  <span class="pass">100</span>
+Checkout.jsx  |    <span class="mid">62</span>   |    <span class="fail">40</span>    |    <span class="mid">71</span>   |   <span class="mid">62</span>
+              <span class="cmt">^ low branch % = untested if/else paths (likely error states)</span></code></pre></div>
+<div class="note bad"><span class="ico">&#128680;</span><div class="body"><strong>100% coverage does NOT mean bug-free.</strong> Coverage only tells you code <em>ran</em>, not that you <em>checked the right things</em>. You can have 100% coverage with assertions that test nothing meaningful. Chasing a coverage number leads to useless tests written just to color the report green. Use coverage to <em>find gaps</em> (untested branches, error paths), not as a goal in itself.</div></div>
+<h3>What's actually worth testing</h3>
+<table>
+<tr><th>Test heavily</th><th>Test lightly / skip</th></tr>
+<tr><td class="y">Business logic &amp; calculations</td><td>Trivial getters/setters</td></tr>
+<tr><td class="y">Critical user flows</td><td>Third-party library internals</td></tr>
+<tr><td class="y">Edge cases &amp; error handling</td><td>Static/markup with no logic</td></tr>
+<tr><td class="y">Bug fixes (regression tests)</td><td>Implementation details</td></tr>
+<tr><td class="y">Conditional rendering &amp; states</td><td>Exact styling/pixel values (use visual tests)</td></tr>
+</table>
+<div class="note pro"><span class="ico">&#129504;</span><div class="body"><strong>The regression-test habit:</strong> every time you fix a bug, write a test that would have caught it <em>first</em> (watch it fail, then fix). This guarantees that bug never silently returns &mdash; and over time your suite becomes a record of every mistake the codebase has learned from.</div></div>
+<h3>A practical rule of thumb</h3>
+<p>Aim for high coverage on <strong>logic-heavy and critical code</strong>, and don't sweat coverage on trivial or purely presentational code. A focused 70% that covers what matters beats a padded 95% full of meaningless tests. Many teams set a coverage <em>floor</em> in CI (e.g. "don't drop below 80% on core modules") rather than chasing 100%.</p>
+<div class="ex"><div class="eh"><span class="enum">EX 11</span><span class="etitle">Use coverage wisely</span></div><ul>
+<li><span class="chk"></span><span>Run coverage and find a file with low branch coverage.</span></li>
+<li><span class="chk"></span><span>Add a test for an untested error path you discover.</span></li>
+<li><span class="chk"></span><span>Identify one thing in your app that's NOT worth testing - and why.</span></li>
+<li><span class="chk"></span><span>Write a regression test for a past bug.</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+
+<section id="s12">
+<div class="tag">Practice &middot; 12</div>
+<h2><span class="emoji">&#128308;</span>Test-Driven Development (TDD)</h2>
+<p class="intro">TDD flips the usual order: you write the test <em>before</em> the code. It sounds backwards, but it's a powerful design discipline once it clicks.</p>
+<h3>The Red-Green-Refactor cycle</h3>
+<div class="code"><div class="head"><span class="lang">The TDD loop</span></div><pre><code><span class="fail">RED</span>      Write a failing test for behavior that doesn't exist yet.
+         Run it - it fails (the feature isn't built). Good.
+              |
+              v
+<span class="pass">GREEN</span>    Write the SIMPLEST code that makes the test pass.
+         Don't be clever - just go green.
+              |
+              v
+<span class="hl">REFACTOR</span> Now clean up the code (and tests) with confidence,
+         because the test proves behavior still works.
+              |
+              +------&gt; repeat for the next small behavior</code></pre></div>
+<h3>A tiny TDD walkthrough</h3>
+<div class="code"><div class="head"><span class="lang">Building isValidEmail with TDD</span><button class="copy">copy</button></div><pre><code><span class="cmt">// RED - write the test first; isValidEmail doesn't exist yet</span>
+<span class="fn">test</span>(<span class="str">'accepts a valid email'</span>, () <span class="op">=&gt;</span> {
+  <span class="fn">expect</span>(<span class="fn">isValidEmail</span>(<span class="str">'a@test.com'</span>)).<span class="fn">toBe</span>(<span class="kw">true</span>)
+})
+<span class="fn">test</span>(<span class="str">'rejects a missing @'</span>, () <span class="op">=&gt;</span> {
+  <span class="fn">expect</span>(<span class="fn">isValidEmail</span>(<span class="str">'atest.com'</span>)).<span class="fn">toBe</span>(<span class="kw">false</span>)
+})
+
+<span class="cmt">// GREEN - simplest code that passes both</span>
+<span class="kw">function</span> <span class="fn">isValidEmail</span>(s) {
+  <span class="kw">return</span> <span class="op">/</span>.+@.+\..+<span class="op">/</span>.<span class="fn">test</span>(s)
+}
+
+<span class="cmt">// REFACTOR - improve the regex / add edge cases, tests keep you safe</span></code></pre></div>
+<h3>Why TDD helps (when it fits)</h3>
+<div class="grid">
+<div class="card"><h5 style="color:var(--acc)">Benefits</h5><ul><li>Forces you to define behavior first</li><li>Guarantees testable, well-scoped code</li><li>You never forget to write tests</li><li>Builds tests as you go, not as a chore after</li></ul></div>
+<div class="card"><h5 style="color:var(--acc4)">When it's awkward</h5><ul><li>Exploratory UI work (you don't know the shape yet)</li><li>Rapid prototyping</li><li>Heavy visual/design iteration</li></ul></div>
+</div>
+<div class="note info"><span class="ico">&#128161;</span><div class="body"><strong>You don't have to be all-or-nothing.</strong> Many strong developers use TDD for <em>logic</em> (pure functions, reducers, validators &mdash; where the inputs/outputs are clear) and a looser "code then test" approach for exploratory UI. TDD is a tool in the kit, not a religion. Try it on a utility function and feel the rhythm.</div></div>
+<div class="ex"><div class="eh"><span class="enum">EX 12</span><span class="etitle">Try the cycle</span></div><ul>
+<li><span class="chk"></span><span>TDD a <code>slugify(text)</code> function: red -&gt; green -&gt; refactor.</span></li>
+<li><span class="chk"></span><span>Write a failing test first and confirm it fails before coding.</span></li>
+<li><span class="chk"></span><span>Add an edge case as a new red test, then make it green.</span></li>
+<li><span class="chk"></span><span>Refactor the function and confirm tests still pass.</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+
+<section id="s13">
+<div class="tag">Practice &middot; 13</div>
+<h2><span class="emoji">&#11088;</span>Best practices &amp; CI</h2>
+<p class="intro">Tests are code too &mdash; bad tests are worse than no tests (false confidence, constant maintenance). Here's how to keep a suite that helps instead of hurts, and how to run it automatically.</p>
+<h3>The habits of a healthy test suite</h3>
+<ul>
+<li><strong>Test behavior, not implementation.</strong> The recurring theme. Tied to user-visible outcomes, not internal functions &mdash; so refactors don't break tests.</li>
+<li><strong>One concept per test.</strong> A test should verify one behavior. When it fails, the name alone tells you what broke.</li>
+<li><strong>Descriptive names.</strong> "shows an error when email is invalid" beats "test 3". The name is the documentation.</li>
+<li><strong>Independent tests.</strong> No test should depend on another running first or leave state behind. Reset in <code>beforeEach</code>.</li>
+<li><strong>Deterministic.</strong> Same result every run. No reliance on real time, network, or randomness &mdash; mock those.</li>
+<li><strong>Avoid logic in tests.</strong> If/loops in a test mean the test itself can be buggy. Keep tests flat and obvious.</li>
+<li><strong>Don't test the framework.</strong> Trust React/the library works; test <em>your</em> code.</li>
+</ul>
+<div class="note bad"><span class="ico">&#128680;</span><div class="body"><strong>The two cardinal sins:</strong> <em>flaky tests</em> (pass/fail randomly &mdash; people start ignoring failures, defeating the whole point) and <em>brittle tests</em> (break on every refactor though nothing actually broke &mdash; people stop refactoring). Both come mostly from testing implementation details and from non-determinism. Fix flakiness immediately; a test you can't trust is worse than no test.</div></div>
+<h3>Continuous Integration (CI)</h3>
+<p>Tests only protect you if they <em>run</em>. CI runs your whole test suite automatically on every push / pull request, so broken code can't merge. This is what makes testing a true safety net for a team.</p>
+<div class="code"><div class="head"><span class="lang">.github/workflows/test.yml (GitHub Actions)</span><button class="copy">copy</button></div><pre><code><span class="pr">name</span>: Tests
+<span class="pr">on</span>: [push, pull_request]       <span class="cmt"># run on every push &amp; PR</span>
+<span class="pr">jobs</span>:
+  <span class="pr">test</span>:
+    <span class="pr">runs-on</span>: ubuntu-latest
+    <span class="pr">steps</span>:
+      - <span class="pr">uses</span>: actions/checkout@v4
+      - <span class="pr">uses</span>: actions/setup-node@v4
+      - <span class="pr">run</span>: npm ci
+      - <span class="pr">run</span>: npm test          <span class="cmt"># unit + integration</span>
+      - <span class="pr">run</span>: npx playwright test  <span class="cmt"># E2E</span>
+<span class="cmt"># A red check blocks the merge - broken code never reaches main.</span></code></pre></div>
+<h3>Where tests fit your workflow</h3>
+<ul>
+<li><strong>While coding</strong> &mdash; run unit/integration tests in watch mode (re-run on save) for instant feedback.</li>
+<li><strong>Before committing</strong> &mdash; a pre-commit hook can run affected tests + lint (e.g. via husky).</li>
+<li><strong>On every PR</strong> &mdash; CI runs the full suite, including E2E, and blocks merge on failure.</li>
+<li><strong>Coverage gate</strong> &mdash; optionally fail CI if coverage on core code drops below a floor.</li>
+</ul>
+<div class="ex"><div class="eh"><span class="enum">EX 13</span><span class="etitle">Harden the suite</span></div><ul>
+<li><span class="chk"></span><span>Rename a vague test to describe the exact behavior it checks.</span></li>
+<li><span class="chk"></span><span>Find a test coupled to implementation and rewrite it to test behavior.</span></li>
+<li><span class="chk"></span><span>Set up a CI workflow that runs your tests on every push.</span></li>
+<li><span class="chk"></span><span>Run tests in watch mode while you build a small feature.</span></li>
+</ul></div>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+
+<section id="s14">
+<div class="tag">Practice &middot; 14</div>
+<h2><span class="emoji">&#9989;</span>The master checklist</h2>
+<p class="intro">Your one-page reference for testing any frontend feature. Use it to decide what to write and to review your own tests.</p>
+<h3>The testing toolkit at a glance</h3>
+<table>
+<tr><th>Need</th><th>Tool</th></tr>
+<tr><td>Run tests + assertions</td><td>Jest or Vitest</td></tr>
+<tr><td>Test React components</td><td>React Testing Library</td></tr>
+<tr><td>Simulate user actions</td><td>@testing-library/user-event</td></tr>
+<tr><td>DOM matchers</td><td>@testing-library/jest-dom</td></tr>
+<tr><td>Mock the network</td><td>MSW (Mock Service Worker)</td></tr>
+<tr><td>Test custom hooks</td><td>renderHook (from RTL)</td></tr>
+<tr><td>End-to-end</td><td>Playwright or Cypress</td></tr>
+<tr><td>Run automatically</td><td>CI (GitHub Actions etc.)</td></tr>
+</table>
+<h3>What to write for a typical feature</h3>
+<div class="code"><div class="head"><span class="lang">Per-feature testing checklist</span></div><pre><code><span class="hl">PURE LOGIC</span> (utils, calculations, reducers)
+   [ ] Unit tests - happy path + edge cases (empty, zero, negative, null)
+
+<span class="hl">COMPONENTS</span>
+   [ ] Renders correctly with given props
+   [ ] User interactions produce the right outcome (click, type, submit)
+   [ ] Conditional rendering (shows X when Y)
+   [ ] Calls callbacks with correct arguments
+
+<span class="hl">DATA-DRIVEN VIEWS</span> (with MSW)
+   [ ] Loading state shows
+   [ ] Success state renders the data
+   [ ] Empty state ([] returned)
+   [ ] Error state (API fails)
+
+<span class="hl">FEATURES (integration)</span>
+   [ ] A real user flow across multiple components works end to end
+
+<span class="hl">CRITICAL JOURNEYS</span>
+   [ ] A few E2E tests for sign-up / login / checkout / core action
+
+<span class="hl">ALWAYS</span>
+   [ ] Regression test for every bug you fix
+   [ ] Test behavior, not implementation
+   [ ] Cover loading / empty / error - not just the happy path</code></pre></div>
+<h3>The principles that outlast any tool</h3>
+<div class="note ok"><span class="ico">&#127891;</span><div class="body"><strong>(1)</strong> Test behavior, not implementation. <strong>(2)</strong> Write tests that resemble how the software is used. <strong>(3)</strong> Favor fast integration/component tests; few E2E, many units for pure logic. <strong>(4)</strong> Mock the boundaries (network, time), keep the rest real. <strong>(5)</strong> Always handle loading/empty/error states. <strong>(6)</strong> Coverage finds gaps &mdash; it isn't a goal. <strong>(7)</strong> A flaky or brittle test is worse than none. Tools change (Jest&rarr;Vitest, Cypress&rarr;Playwright); these principles don't.</div></div>
+<div class="ex"><div class="eh"><span class="enum">FINAL</span><span class="etitle">Capstone: fully test a feature</span></div>
+<div class="edesc">Pick one feature (e.g. a searchable, paginated product list with add-to-cart) and test it top to bottom.</div><ul>
+<li><span class="chk"></span><span>Unit-test the pure logic (e.g. filtering, total calculation) with edge cases.</span></li>
+<li><span class="chk"></span><span>Component-test the UI: rendering + a user interaction.</span></li>
+<li><span class="chk"></span><span>Use MSW to test loading, success, empty, and error states.</span></li>
+<li><span class="chk"></span><span>Write one integration test for the full feature flow.</span></li>
+<li><span class="chk"></span><span>Add one E2E test for the critical path.</span></li>
+<li><span class="chk"></span><span>Run coverage, fill a meaningful gap, and ignore a meaningless one.</span></li>
+<li><span class="chk"></span><span>Wire it all to run in CI on every push.</span></li>
+</ul></div>
+<div class="divider"></div>
+<p style="text-align:center; color:var(--txt2); font-size:14px; padding-bottom:20px;">&#129514; That's testing end-to-end &mdash; from your first assertion to mocking, components, integration, E2E, TDD, and CI. With your HTTP, Architecture, and System Design courses, you can now build a frontend <em>and</em> prove it works.</p>
+<a class="up" href="#top">&uarr; top</a>
+</section>
+</main>
+</div>
+<script>
+const sections = [...document.querySelectorAll('section')];
+const links = [...document.querySelectorAll('.nav-link')];
+const pbar = document.getElementById('pbar');
+const ptxt = document.getElementById('ptxt');
+function updateActive() {
+  let idx = 0;
+  const mid = window.scrollY + window.innerHeight / 3;
+  sections.forEach((s, i) => { if (s.offsetTop <= mid) idx = i; });
+  links.forEach((l, i) => l.classList.toggle('active', i === idx));
+  ptxt.textContent = 'Section ' + (idx + 1) + ' / ' + sections.length;
+  pbar.style.width = ((idx + 1) / sections.length * 100) + '%';
+}
+window.addEventListener('scroll', updateActive);
+updateActive();
+document.querySelectorAll('.copy').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const code = btn.closest('.code').querySelector('code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const t = btn.textContent; btn.textContent = 'copied!';
+      setTimeout(() => btn.textContent = t, 1400);
+    });
+  });
+});
+const ptasks = document.getElementById('ptasks');
+const checks = [...document.querySelectorAll('.chk')];
+function refreshTasks() {
+  const done = checks.filter(c => c.classList.contains('done')).length;
+  ptasks.textContent = done + ' / ' + checks.length + ' tasks';
+}
+checks.forEach(c => {
+  c.addEventListener('click', () => {
+    c.classList.toggle('done');
+    c.textContent = c.classList.contains('done') ? '\u2713' : '';
+    c.closest('li').classList.toggle('done', c.classList.contains('done'));
+    refreshTasks();
+  });
+});
+refreshTasks();
+</script>
+</body>
+</html>
